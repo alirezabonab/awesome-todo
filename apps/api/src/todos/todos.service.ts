@@ -69,7 +69,7 @@ export class TodosService {
     }
 
     if (dto.completed !== undefined) {
-      todo.completed = !dto.completed;
+      todo.completed = dto.completed;
     }
 
     todo.updatedAt = new Date().toISOString();
