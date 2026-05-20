@@ -8,6 +8,7 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 
+import { BulkCompleteTodosDto } from './dto/bulk-complete-todos.dto';
 import { CreateTodoDto } from './dto/create-todo.dto';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { Todo } from './todo.entity';
@@ -46,6 +47,13 @@ export class TodosController {
   @ApiNotFoundResponse({ description: 'Todo not found' })
   update(@Param('id') id: string, @Body() dto: UpdateTodoDto): Todo {
     return this.todosService.update(id, dto);
+  }
+
+  @Post('bulk-complete')
+  @ApiOperation({ summary: 'Bulk update todo completion' })
+  @ApiOkResponse({ type: Todo, isArray: true })
+  bulkComplete(@Body() dto: BulkCompleteTodosDto): Todo[] {
+    return this.todosService.bulkComplete(dto);
   }
 
   @Delete(':id')

@@ -1,5 +1,6 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 
+import { BulkCompleteTodosDto } from './dto/bulk-complete-todos.dto';
 import { CreateTodoDto } from './dto/create-todo.dto';
 import { UpdateTodoDto } from './dto/update-todo.dto';
 import { Todo } from './todo.entity';
@@ -73,6 +74,17 @@ export class TodosService {
 
     todo.updatedAt = new Date().toISOString();
     return todo;
+  }
+
+  bulkComplete(dto: BulkCompleteTodosDto): Todo[] {
+    const timestamp = new Date().toISOString();
+
+    return dto.ids.map((id) => {
+      const todo = this.findOne(id);
+      todo.completed = dto.completed;
+      todo.updatedAt = timestamp;
+      return todo;
+    });
   }
 
   remove(id: string): void {
